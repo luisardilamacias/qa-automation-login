@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - QA Testing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container">
+        <div class="login-box">
+            <h1>Login</h1>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email o Usuario</label>
+                    <input type="text" id="email" name="email" placeholder="usuario@ejemplo.com o nombre_usuario">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña">
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="notRobot" name="notRobot">
+                    <label for="notRobot">No soy un robot</label>
+                    <span class="error-message" id="robotError"></span>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn" disabled>Login</button>
+            </form>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                ✓ Login exitoso
+            </div>
+
+            <div id="errorMessage" class="error-message-box" style="display: none;">
+                Error: <span id="errorText"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="container" style="display: none;">
+        <div class="dashboard-box">
+            <div class="header">
+                <h1>Dashboard</h1>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+
+            <div class="options-container">
+                <div class="option-card" id="option1">
+                    <h2>Crear Producto</h2>
+                    <p>Registra un nuevo producto en el sistema</p>
+                </div>
+                <div class="option-card" id="option2">
+                    <h2>Ver Productos</h2>
+                    <p>Consulta los productos registrados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Form Screen -->
+    <div id="productFormScreen" class="container" style="display: none;">
+        <div class="form-box">
+            <div class="header">
+                <h1>Crear Producto</h1>
+                <button id="backBtn" class="btn-back">Volver</button>
+            </div>
+
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" id="productName" name="productName" placeholder="Ej: Arroz integral">
+                    <span class="error-message" id="productNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productWeight">Peso</label>
+                    <input type="text" id="productWeight" name="productWeight" placeholder="Ej: 2.5">
+                    <span class="error-message" id="productWeightError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productUnit">Unidad de Medida</label>
+                    <select id="productUnit" name="productUnit">
+                        <option value="">Selecciona una opción</option>
+                        <option value="kg">Kilogramos (kg)</option>
+                        <option value="lb">Libras (lb)</option>
+                    </select>
+                    <span class="error-message" id="productUnitError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productOrigin">Local Origen</label>
+                    <input type="text" id="productOrigin" name="productOrigin" placeholder="Ej: Colombiano, Importado">
+                    <span class="error-message" id="productOriginError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Descripción</label>
+                    <textarea id="productDescription" name="productDescription" placeholder="Describe el producto" rows="4"></textarea>
+                    <span class="error-message" id="productDescriptionError"></span>
+                </div>
+
+                <button type="submit" class="btn-submit" id="saveProductBtn">Guardar Producto</button>
+            </form>
+
+            <div id="productSuccessMessage" class="success-message" style="display: none;">
+                ✓ Producto guardado exitosamente
+            </div>
+
+            <div id="productErrorMessage" class="error-message-box" style="display: none;">
+                Error: <span id="productErrorText"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

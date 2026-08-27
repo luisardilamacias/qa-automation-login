@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Login Regression Tests', () => {
     test.beforeEach(async ({ page }) => {
-        // Cambia a tu URL localhost cuando tengas servidor corriendo
-        await page.goto('http://localhost:3000');
-        //await page.goto('file:///C:/Users/lardila/Desktop/Plan de estudio c%23/pruebasQA/index.html');
+        await page.goto('/');
     });
 
     test('should login with valid email and password', async ({ page }) => {
@@ -13,7 +11,7 @@ test.describe('Login Regression Tests', () => {
         await page.check('#notRobot');
         await page.click('#loginBtn');
 
-        const successMsg = page.locator('.success-message');
+        const successMsg = page.locator('#successMessage');
         await expect(successMsg).toBeVisible();
         await expect(successMsg).toContainText('Login exitoso');
     });
@@ -24,7 +22,7 @@ test.describe('Login Regression Tests', () => {
         await page.check('#notRobot');
         await page.click('#loginBtn');
 
-        const successMsg = page.locator('.success-message');
+        const successMsg = page.locator('#successMessage');
         await expect(successMsg).toBeVisible();
     });
 
@@ -34,7 +32,7 @@ test.describe('Login Regression Tests', () => {
         await page.check('#notRobot');
         await page.click('#loginBtn');
 
-        const successMsg = page.locator('.success-message');
+        const successMsg = page.locator('#successMessage');
         await expect(successMsg).toBeVisible();
     });
 
@@ -44,7 +42,7 @@ test.describe('Login Regression Tests', () => {
         await page.check('#notRobot');
         await page.click('#loginBtn');
 
-        const errorMsg = page.locator('.error-message-box');
+        const errorMsg = page.locator('#errorMessage');
         await expect(errorMsg).toBeVisible();
         await expect(errorMsg).toContainText('Email/usuario o contraseña incorrectos');
     });
@@ -55,7 +53,7 @@ test.describe('Login Regression Tests', () => {
         await page.check('#notRobot');
         await page.click('#loginBtn');
 
-        const errorMsg = page.locator('.error-message-box');
+        const errorMsg = page.locator('#errorMessage');
         await expect(errorMsg).toBeVisible();
     });
 
